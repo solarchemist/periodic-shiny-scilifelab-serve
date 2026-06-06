@@ -1,2 +1,4 @@
+/renv
 .Rproj.user
 *.Rproj
+*.rda
