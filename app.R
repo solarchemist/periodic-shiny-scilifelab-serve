@@ -1,14 +1,19 @@
-library(shiny)
-library(here)
-library(yaml)
-library(dplyr)
-library(tibble)
-library(tidyr)
-library(ggplot2)
-# https://wilkelab.org/ggtext
-library(ggtext)
-library(knitr)
-library(stringr) # str_trim
+# loads pkg_deps
+source("app-deps.R")
+# https://stackoverflow.com/questions/8175912/load-multiple-packages-at-once
+# load the packages
+lapply(pkg_deps, require, character.only = TRUE)
+
+
+# # since this is meant to be Dockerized, it is absolutely crucial to not depend
+# # on outside folders, such as the renv cache mechanism which must be DISABLED
+# # https://rstudio.github.io/renv/reference/isolate.html
+# # When setting up the renv you should issue: renv::isolate()
+# # The option below should ensure that *future* invocations of renv::install etc.
+# # never symlink to the cache, but copy their files instead
+# options(renv.config.cache.symlinks = FALSE)
+# # or just disable renv cache altogether
+# settings$use.cache(FALSE)
 
 
 ### SOURCE DATA

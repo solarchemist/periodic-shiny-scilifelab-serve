@@ -1,4 +1,5 @@
 /renv
+/assets
 .Rproj.user
 *.Rproj
 *.rda
