@@ -27,13 +27,10 @@ COPY ./assets/yq-v4.53.2 /usr/bin/yq
 
 # Copy the app, data and scripts (exclude renv and direnv)
 RUN rm -rf /srv/shiny-server/*
-# but please don't copy direnv or renv to the container, it seems they just
-# break the app
+# but please don't copy direnv or renv to the container, it seems they just break the Shiny app
 # Also, why does Docker syntax make it so hard to copy files/folders while
 # maintaining the folder structure...?
-# COPY ./sources /srv/shiny-server/sources
-# COPY ./app.R /srv/shiny-server/
-# There's apparently an exclude flag
+# There's apparently an exclude flag!
 # https://stackoverflow.com/a/78110854
 COPY --exclude=assets --exclude=bin --exclude=.git --exclude=renv --exclude=.Rproj.user --exclude=.envrc --exclude=.gitignore --exclude=Dockerfile --exclude=renv.lock --exclude=.Rprofile --exclude=*.Rproj ./ /srv/shiny-server/
 

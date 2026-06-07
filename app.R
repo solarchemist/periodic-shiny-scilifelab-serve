@@ -18,7 +18,7 @@ lapply(pkg_deps, require, character.only = TRUE)
 
 ### SOURCE DATA
 # vi ugår från YAML filen (som vi avser fetcha från KTH-DR i framtida iteration)
-yaml_path <- here("sources/periodicdata.yml")
+yaml_path <- here("data/periodicdata.yml")
 
 
 ### ELEMENTAL PROPERTIES
